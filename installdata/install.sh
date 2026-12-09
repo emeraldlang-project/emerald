@@ -20,43 +20,58 @@ echo ""
 
 echo "[1/4] Preparazione installazione..."
 
+mkdir -p "$HOME/.local"
+
+# Rimuove la vecchia installazione
+rm -rf "$INSTALL_DIR"
+
 mkdir -p "$INSTALL_DIR"
 
-# Copia tutto tranne install.sh
-find "$SOURCE_DIR" -mindepth 1 -maxdepth 1 \
-    ! -name "install.sh" \
-    -exec cp -a -t "$INSTALL_DIR" -- {} +
+# Copia tutto tranne gli installer
+for item in "$SOURCE_DIR"/* "$SOURCE_DIR"/.[!.]*; do
+    [ -e "$item" ] || continue
+
+    name="$(basename "$item")"
+
+    case "$name" in
+        install.sh|install.bat)
+            continue
+            ;;
+    esac
+
+    cp -a "$item" "$INSTALL_DIR/"
+done
 
 echo -e "${GREEN}File copiati!${NC}"
 
-# Controlla che esista il launcher
-if [ ! -f "$INSTALL_DIR/emerald" ]; then
-    echo -e "${RED}Errore: file emerald non trovato!${NC}"
+echo "[2/4] Configurazione eseguibile..."
+
+# PyInstaller genera la cartella emerald contenente il vero programma
+if [ ! -f "$INSTALL_DIR/emerald/emerald" ]; then
+    echo -e "${RED}Errore: eseguibile Emerald non trovato!${NC}"
     exit 1
 fi
 
-echo "[2/4] Permessi..."
+chmod +x "$INSTALL_DIR/emerald/emerald"
 
-chmod +x "$INSTALL_DIR/emerald"
+# Crea un launcher richiamabile dal terminale
+mkdir -p "$HOME/.local/bin"
 
-echo -e "${GREEN}File emerald reso eseguibile!${NC}"
+cat > "$HOME/.local/bin/emerald" <<'EOF'
+#!/usr/bin/env bash
+exec "$HOME/.local/emerald/emerald/emerald" "$@"
+EOF
 
-echo ""
-echo "[3/4] Configurazione PATH"
-echo ""
-echo "Quale shell utilizzi?"
-echo "1) Bash"
-echo "2) Zsh"
-echo "3) Entrambe"
-echo ""
+chmod +x "$HOME/.local/bin/emerald"
 
-read -rp "Scelta [1-3]: " SHELL_CHOICE
+echo -e "${GREEN}Launcher creato!${NC}"
 
-PATH_LINE='export PATH="$HOME/.local/emerald:$PATH"'
+echo "[3/4] Configurazione PATH..."
+
+PATH_LINE='export PATH="$HOME/.local/bin:$PATH"'
 
 add_to_path() {
     local FILE="$1"
-
     touch "$FILE"
 
     if ! grep -Fxq "$PATH_LINE" "$FILE"; then
@@ -65,6 +80,15 @@ add_to_path() {
         echo "$PATH_LINE" >> "$FILE"
     fi
 }
+
+echo ""
+echo "Quale shell utilizzi?"
+echo "1) Bash"
+echo "2) Zsh"
+echo "3) Entrambe"
+echo ""
+
+read -rp "Scelta [1-3]: " SHELL_CHOICE
 
 case "$SHELL_CHOICE" in
     1)
@@ -86,17 +110,13 @@ esac
 echo ""
 echo "[4/4] Installazione completata!"
 echo ""
-echo -e "${GREEN}Emerald è stato installato!${NC}"
+echo -e "${GREEN}Emerald installato correttamente!${NC}"
 echo ""
 echo "Percorso: $INSTALL_DIR"
 echo ""
-echo "Per iniziare, riapri il terminale oppure esegui:"
+echo "Riapri il terminale oppure esegui:"
+echo "export PATH=\"$HOME/.local/bin:\$PATH\""
 echo ""
-echo "source ~/.bashrc"
-echo "oppure"
-echo "source ~/.zshrc"
-echo ""
-echo "Poi digita:"
-echo ""
+echo "Per avviare Emerald:"
 echo "emerald"
 echo ""
