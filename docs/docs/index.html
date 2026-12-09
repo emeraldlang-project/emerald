@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="it">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+            <link rel="stylesheet" href="../assets/style.css">
+        <title>1.0 | Docs | Emerald</title>
+    </head>
+    <body>
+        <div class="navbar">
+            <img class="logo-pc" src="../assets/Emerald Logo Script NoWallpaper.png" alt="Logo Emerald">
+            <img class="logo-mobile" src="../assets/Emerald Logo NoWallpaper.png" alt="Logo Emerald">
+
+            <div class="navbar-links">
+                <a href="../index.html">Home</a>
+                <a href="../docs/" class="selected">Docs</a>
+                <a href="../download.html">Download</a>
+                <a href="../materials.html">Materiali</a>
+                <a href="../git.html">Git</a>
+            </div>
+        </div>
+
+        <div class="content">
+            <h1>Documentazione</h1>
+            <h2>Versione 1.0</h2>
+            <p>Emerald è un linguaggio moderno, intuitivo e semplice, e qui imparerai a usarlo. Se vuoi cambiare versione: <em>No link: 1.0 è l'unica versione</em></p>
+
+            <h3>Prima dell'uso</h3>
+            <p>Prima di iniziare a usare Emerald, assicurati di averlo installato sul tuo sistema. Se non l'hai ancora installato, puoi farlo visitando la pagina di download.</p>
+            <p>Poi controlla che sia installato correttamente:</p>
+            <div class="terminal">
+                <code>emerald -v</code>
+            </div>
+            <p>Dovrebbe restituire la versione installata di Emerald. Se non lo fa, potrebbe essere un problema di installazione.</p>
+
+            <h3>Inizia a usare Emerald</h3>
+            <p>Il miglior modo per imparare a usare Emerald è provare a scriverlo e vederlo in azione. Per provarlo, digita <code>emerald</code> nel terminale per avviare la REPL.</p>
+            <p>Qui puoi scrivere il codice di emerald e vederlo eseguire senza che tu devi creare un file.</p>
+            <div class="terminal">
+                <code>$ emerald<br>Benvenuto in Emerald 1.0! Digita 'exit' per uscire.<br><br>emerald&gt; print "Ciao, mondo!"<br>Ciao, mondo!<br>emerald&gt;</code>
+            </div>
+            <p>Congratulazioni! Hai creato il tuo primo programma in Emerald! Ora puoi iniziare a esplorare le funzionalità del linguaggio.</p>
+
+            <h3>Eseguire file e fare commenti</h3>
+            <p>Per eseguire un file scritto in Emerald, puoi utilizzare il comando <code>emerald</code> seguito dal nome del file:</p>
+            <div class="terminal">
+                <code>$ emerald nome_file.em</code>
+            </div>
+            <p>I commenti, invece, sono molto utili perchè agliutano agli sviluppatori a comprendere il codice. In Emerald, per fare un commento, basta scrivere // seguito dal testo del commento. I commenti multilinea iniziano con /* e finiscono con */:</p>
+            <div class="terminal">
+                <em>commento.em</em><br>
+                <code>/*<br>Questo viene ignorato<br>ma è muiltilinea<br>*/<br><br>// Questo viene ignorato<br>print "Questo non viene ignorato"</code><br><br>
+                <em>Terminale</em><br>
+                <code>$ emerald commento.em<br>Questo non viene ignorato</code>
+            </div>
+
+            <h3>Variabili, costanti e tipi di dati</h3>
+            <p>In Emerald, le variabili sono dichiarate utilizzando la parola chiave nel suo tipo corrispondente; <code>str</code> se è una stringa, <code>num</code> se è un numero. Per rendere una variabile costante, si mette all'inizio della dichiarazione un'asterisco (*):</p>
+            <div class="terminal">
+                <em>variabili.em</em><br>
+                <code>str nome "Emerald"<br>num numero 42<br>num decimale 3.14<br>*str costante "Non puoi cambiare questo valore"</code><br><br>
+            </div>
+            <p>Altri tipi di dati sono le liste e i dizionari.</p>
+            <div class="terminal">
+                <em>variabili.em</em><br>
+                <code>--snip--<br>list lista 1 2 3 4 5<br>dict dizionario "chiave": "valore", "nome": "Emerald"</code><br><br>
+            </div>
+            <p>Per modificare il valore di una variabile, basta fare come se fosse nuova, ma senza la parola del tipo.</p>
+
+            <h3>Operazioni matematiche</h3>
+            <p>Con Emerald puoi eseguire operazioni matematiche di base come addizione, sottrazione, moltiplicazione e divisione, ma anche le potenze.</p>
+            <div class="terminal">
+                <em>matematica.em</em><br>
+                <code>num a 10<br>num b 5<br><br>num somma a + b<br>num sottrazione a - b<br>num moltiplicazione a * b<br>num divisione a / b<br>num potenza a ** b</code>
+            </div>
+            <p>Nelle somme con i decimali, Emerald calcola in modo decimale e preciso, ma se vuoi ottenere un risultato "come ragiona il computer", metti all'inizio dell'operazione l'asterisco (*).</p>
+            <div class="terminal">
+                <em>matematica.em</em><br>
+                <code>num preciso 0.1 + 0.2<br>// 0.3<br>num impreciso *0.1 + 0.2<br>// 0.30000000000000004</code>
+            </div>
+
+            <h3>Funzioni e condizioni</h3>
+            <p>Per creare una funzione in Emerald, usa <code>make</code>, il nome e se ci sono, i parametri. Per le condizioni, puoi usare if ed else e else if.</p>
+            <div class="terminal">
+                <em>funzioni.em</em><br>
+                <code>// Funzione<br>make saluta, nome:<br>&nbsp;&nbsp;&nbsp;&nbsp;print "Ciao" nome<br>saluta "Mario"<br>// Ciao Mario<br><br>// Condizioni<br>num eta 25<br>if eta &gt; 0 and eta &lt; 100:<br>&nbsp;&nbsp;&nbsp;&nbsp;print "Eta valida"<br>else:<br>&nbsp;&nbsp;&nbsp;&nbsp;print "Eta non valida!"<br>// Eta valida!<br><br>if eta &gt;= 18:<br>&nbsp;&nbsp;&nbsp;&nbsp;print "Sei maggiorenne!"<br>else if eta &gt;= 14:<br>&nbsp;&nbsp;&nbsp;&nbsp;print "Sei un adolescente!"<br>else:<br>&nbsp;&nbsp;&nbsp;&nbsp;print "Sei minorenne!"<br>// Sei maggiorenne!</code>
+            </div>
+        </div>
+    </body>
+</html>
