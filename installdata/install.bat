@@ -12,36 +12,52 @@ echo.
 
 set "SOURCE_DIR=%~dp0"
 set "INSTALL_DIR=%LOCALAPPDATA%\emerald"
+set "BIN_DIR=%LOCALAPPDATA%\emerald\bin"
 
-echo [1/3] Preparazione installazione...
+echo [1/4] Preparazione installazione...
 
-if not exist "%INSTALL_DIR%" mkdir "%INSTALL_DIR%"
+if exist "%INSTALL_DIR%" (
+    rmdir /S /Q "%INSTALL_DIR%"
+)
 
-echo [2/3] Copia dei file...
+mkdir "%INSTALL_DIR%"
+mkdir "%BIN_DIR%"
 
-robocopy "%SOURCE_DIR%" "%INSTALL_DIR%" /E /XF install.bat
+echo [2/4] Copia dei file...
+
+robocopy "%SOURCE_DIR%" "%INSTALL_DIR%" /E /XD "%INSTALL_DIR%" /XF install.bat install.sh
 
 if errorlevel 8 (
-    echo.
-    echo ERRORE durante la copia dei file!
+    echo ERRORE durante la copia!
     pause
     exit /b 1
 )
 
-echo.
-echo [3/3] Configurazione PATH...
+echo [3/4] Creazione launcher...
+
+if not exist "%INSTALL_DIR%\emerald\emerald.exe" (
+    echo ERRORE: eseguibile Emerald non trovato!
+    pause
+    exit /b 1
+)
+
+(
+    echo @echo off
+    echo "%INSTALL_DIR%\emerald\emerald.exe" %%*
+) > "%BIN_DIR%\emerald.bat"
+
+echo Configurazione PATH...
 
 powershell -NoProfile -ExecutionPolicy Bypass -Command ^
  "$p = [Environment]::GetEnvironmentVariable('Path', 'User');" ^
- "$d = '%INSTALL_DIR%';" ^
+ "$d = '%BIN_DIR%';" ^
  "$parts = @($p -split ';' | Where-Object { $_ });" ^
  "if (-not ($parts | Where-Object { $_.TrimEnd('\') -ieq $d.TrimEnd('\') })) {" ^
- "  $new = (@($parts) + $d) -join ';';" ^
- "  [Environment]::SetEnvironmentVariable('Path', $new, 'User');" ^
+ " [Environment]::SetEnvironmentVariable('Path', (@($parts) + $d) -join ';', 'User')" ^
  "}"
 
 if errorlevel 1 (
-    echo Errore durante la configurazione del PATH.
+    echo Errore durante la configurazione PATH!
     pause
     exit /b 1
 )
@@ -54,9 +70,8 @@ echo.
 echo Emerald installato in:
 echo %INSTALL_DIR%
 echo.
-echo Riavvia il terminale per utilizzare Emerald.
-echo.
-echo Digita emerald per iniziare!
+echo Riavvia il terminale.
+echo Digita emerald per avviare il programma.
 echo.
 
 pause
